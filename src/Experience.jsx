@@ -2,10 +2,10 @@ import { motion } from 'framer-motion';
 
 const projects = [
     { title: 'IoT – Automatisch rolgordijn', status: 'In ontwikkeling (Schoolproject)', icon: 'iot', description: 'Een eigen systeem om een Velux-rolgordijn automatisch te bedienen. Een servomotor drukt op de bestaande afstandsbediening. Het ontwerp voorziet dagelijkse tijdschema’s, lichtdrempels, opslag in een databank en beveiligde bediening via een smartphone.', tags: ['Raspberry Pi', 'Arduino / ESP32', 'MQTT', 'TLS'] },
-    { title: 'AI – Herkenning van fitnesstoestellen', icon: 'ai', description: 'Een beeldherkenningsmodel dat verschillende fitnesstoestellen kan classificeren. Het model is geïntegreerd in een applicatie die aan de gebruiker toont welk toestel op een afbeelding wordt herkend.', tags: ['Machine learning', 'Computer vision', 'Image classification'] },
+    { title: 'AI – Herkenning van fitnesstoestellen', url: 'https://gitlab.com/dries.pattyn/fitness_app', icon: 'ai', description: 'Een beeldherkenningsmodel dat verschillende fitnesstoestellen kan classificeren. Het model is geïntegreerd in een applicatie die aan de gebruiker toont welk toestel op een afbeelding wordt herkend.', tags: ['Machine learning', 'Computer vision', 'Image classification'] },
     { title: '3D-motion capture vanuit video', status: 'Groepsproject', icon: 'pose', description: 'Een webapplicatie waarin gebruikers een video kunnen uploaden. Met MediaPipe worden lichaamshoudingen uit de video verwerkt naar een 3D-rig in Blender.', tags: ['MediaPipe', 'Blender', 'Computer vision'] },
     { title: 'WPF-puzzelspel', status: 'Schoolproject', icon: 'game', description: 'Een desktopspel waarin je blokken verschuift om de finish te bereiken. Ik ontwikkelde drie algoritmen om levels automatisch op te lossen en twee algoritmen om nieuwe levels met verschillende moeilijkheidsgraden te genereren.', tags: ['C#', 'WPF', 'Zoekalgoritmen', 'Levelgeneratie'] },
-    { title: 'Image & Video to ASCII', icon: 'ascii', description: 'Een klein persoonlijk project dat afbeeldingen en video’s omzet naar ASCII-tekens en het resultaat opnieuw weergeeft. Het doel was om zelfstandig een oplossing te ontwikkelen zonder AI-hulp en met zo weinig mogelijk externe bronnen, om mijn probleemoplossend vermogen te oefenen.', tags: ['ASCII', 'Beeldverwerking', 'Logisch denken'] },
+    { title: 'Image & Video to ASCII', url: 'https://gitlab.com/dries.pattyn/image-or-video-to-ascii', icon: 'ascii', description: 'Een klein persoonlijk project dat afbeeldingen en video’s omzet naar ASCII-tekens en het resultaat opnieuw weergeeft. Het doel was om zelfstandig een oplossing te ontwikkelen zonder AI-hulp en met zo weinig mogelijk externe bronnen, om mijn probleemoplossend vermogen te oefenen.', tags: ['ASCII', 'Beeldverwerking', 'Logisch denken'] },
 ];
 
 function ProjectIllustration({ type }) {
@@ -29,7 +29,29 @@ export default function Experience() {
                         <h3 className="font-bold text-xl mb-2">{project.title}</h3>
                         {project.status && <p className="text-sm font-medium text-blue-700 mb-3">{project.status}</p>}
                         <p className="text-gray-700 leading-relaxed mb-5">{project.description}</p>
-                        <div className="mt-auto flex flex-wrap gap-2">{project.tags.map(tag => <span key={tag} className="bg-gray-100 rounded-full px-3 py-1 text-sm font-semibold text-gray-700">{tag}</span>)}</div>
+                        <div className="mt-auto flex flex-wrap gap-2">
+                        {project.tags.map(tag => (
+                            <span
+                                key={tag}
+                                className="bg-gray-100 rounded-full px-3 py-1 text-sm font-semibold text-gray-700"
+                            >
+                                {tag}
+                            </span>
+                        ))}
+                        </div>
+
+                        {project.url && (
+                        <a
+                            href={project.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-2 mt-4 px-4 py-2
+                                bg-blue-600 text-white rounded-lg w-fit
+                                hover:bg-blue-700 transition-colors"
+                            >
+                        Bekijk broncode ↗
+                        </a>
+                        )}
                     </div>
                 </article>)}
             </motion.div>
