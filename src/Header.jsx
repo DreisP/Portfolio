@@ -1,5 +1,3 @@
-import { cn } from "@/lib/utils";
-import React from "react";
 import { motion } from "framer-motion";
 
 function Header() {
@@ -27,7 +25,7 @@ function Header() {
                 animate={{ y: [0, -20, 0] }}
                 transition={{ repeat: Infinity, duration: 1.75, ease: "easeInOut" }}
             >
-                <img className="scale-200" src="img/arrow_downward_24dp_2463EB_FILL0_wght400_GRAD0_opsz24.svg" alt="" />
+                <img className="scale-200" src={`${import.meta.env.BASE_URL}img/arrow_downward_24dp_2463EB_FILL0_wght400_GRAD0_opsz24.svg`} alt="" />
             </motion.div>
         </motion.div>
     );

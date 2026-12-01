@@ -1,4 +1,3 @@
-import React from "react";
 import { motion } from "framer-motion";
 
 
@@ -6,7 +5,7 @@ function TechStack() {
     return (
         <>
             <h1 className="text-4xl mt-20 font-bold text-center mb-12 underline">
-                Tech Stack
+                Technische vaardigheden
             </h1>
             <motion.div
                 className="flex flex-wrap gap-4 justify-center items-center p-6 mb-10"
@@ -16,20 +15,6 @@ function TechStack() {
                 transition={{ duration: 1.5, ease: "easeInOut" }}
             >
 
-                {/* Techstack card voor JavaScript */}
-                <div className="h-[100px] w-[100px] p-6 flex flex-col items-center justify-center bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300">
-
-                    <div className="mb-2">
-                        <span className="w-10 h-10">
-                            {/* Eenvoudige JavaScript SVG logo-stijl */}
-                            <svg width="40" height="40" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 100 100"><path fill="#F7DF1E" d="M100 0H0v100h100z" /><path fill="#000" d="M67.175 78.125c2.014 3.29 4.634 5.707 9.27 5.707 3.893 0 6.38-1.946 6.38-4.635 0-3.222-2.555-4.364-6.84-6.238l-2.35-1.008c-6.781-2.89-11.286-6.508-11.286-14.159 0-7.047 5.37-12.413 13.762-12.413 5.975 0 10.27 2.08 13.365 7.524l-7.317 4.699c-1.612-2.89-3.35-4.027-6.048-4.027-2.752 0-4.497 1.746-4.497 4.027 0 2.819 1.746 3.96 5.778 5.706l2.35 1.006c7.983 3.424 12.491 6.915 12.491 14.762 0 8.46-6.646 13.096-15.571 13.096-8.727 0-14.365-4.16-17.124-9.61zm-33.196.815c1.477 2.619 2.82 4.833 6.048 4.833 3.087 0 5.035-1.208 5.035-5.905V45.916h9.397v32.08c0 9.73-5.705 14.158-14.032 14.158-7.524 0-11.881-3.894-14.097-8.583z" /></svg>
-                            </svg>
-                        </span>
-                    </div>
-
-                    <span className="text-lg font-medium text-gray-700 whitespace-nowrap">JavaScript</span>
-                </div>
                 <div className="h-[100px] w-[100px] p-6 flex flex-col items-center justify-center bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300">
 
                     <div className="mb-2">
@@ -55,6 +40,46 @@ function TechStack() {
                     </div>
 
                     <span className="text-lg font-medium text-gray-700 whitespace-nowrap">Python</span>
+                </div>
+                {['C#', 'WPF', 'MediaPipe'].map(skill => (
+                    <div key={skill} className="min-h-[100px] min-w-[100px] px-4 flex flex-col items-center justify-center bg-white rounded-lg shadow-md">
+                        {skill === 'MediaPipe' || skill === 'C#' ? (
+                        <img
+                            className="w-10 h-10 mb-2"
+                            src={`${import.meta.env.BASE_URL}img/${skill === 'C#' ? 'csharp' : 'mediapipe'}.svg`}
+                            alt=""
+                        />
+                        ) : (
+                        <span className="text-blue-600 font-bold text-2xl mb-2" aria-hidden="true">
+                            {skill === 'WPF' ? 'WPF' : '</>'}
+                        </span>
+                        )}
+                        <span className="text-sm font-medium text-gray-700">{skill}</span>
+                    </div>
+                ))}
+                <div className="h-[100px] w-[100px] p-6 flex flex-col items-center justify-center bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300">
+
+                    <div className="mb-2">
+                        <span className="w-10 h-10">
+                            {/* Eenvoudige JavaScript SVG logo-stijl */}
+                            <svg width="40" height="40" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 100 100"><path fill="#00546B" d="M92.11 77.066c-5.44-.137-9.657.415-13.194 1.934-1.02.413-2.653.414-2.789 1.726.544.552.612 1.45 1.089 2.209.817 1.38 2.244 3.245 3.536 4.212 1.428 1.104 2.857 2.208 4.353 3.175 2.652 1.657 5.645 2.623 8.23 4.28 1.497.966 2.992 2.21 4.488 3.245.749.552 1.224 1.45 2.177 1.795v-.207c-.477-.622-.613-1.519-1.088-2.21-.68-.69-1.36-1.311-2.04-2.002-1.973-2.692-4.421-5.04-7.074-6.972-2.176-1.52-6.938-3.59-7.821-6.145 0 0-.069-.068-.136-.137 1.496-.138 3.264-.69 4.693-1.105 2.312-.622 4.42-.484 6.8-1.105 1.089-.276 2.177-.621 3.265-.967v-.62c-1.224-1.243-2.108-2.9-3.4-4.074-3.469-3.038-7.278-6.007-11.222-8.492-2.11-1.38-4.83-2.278-7.074-3.452-.816-.414-2.176-.621-2.652-1.312-1.225-1.518-1.905-3.52-2.789-5.315-1.972-3.798-3.877-8.009-5.577-12.013-1.224-2.692-1.972-5.385-3.469-7.87-7.005-11.737-14.622-18.848-26.32-25.82-2.517-1.45-5.51-2.072-8.706-2.83-1.7-.07-3.4-.208-5.1-.278-1.09-.483-2.178-1.794-3.13-2.416C13.284 1.815 3.286-3.57.43 3.541c-1.837 4.487 2.72 8.906 4.284 11.184 1.157 1.588 2.652 3.383 3.469 5.178.476 1.173.611 2.417 1.088 3.66 1.088 3.036 2.108 6.42 3.537 9.25.748 1.45 1.564 2.969 2.516 4.28.544.76 1.496 1.105 1.7 2.348-.951 1.38-1.02 3.452-1.564 5.178-2.449 7.801-1.496 17.466 1.972 23.196 1.088 1.726 3.673 5.524 7.142 4.074 3.06-1.243 2.38-5.178 3.264-8.63.205-.83.069-1.38.476-1.933v.138c.953 1.933 1.904 3.797 2.789 5.73 2.108 3.383 5.78 6.904 8.841 9.252 1.633 1.242 2.925 3.382 4.966 4.142v-.208h-.137c-.408-.621-1.02-.897-1.564-1.38-1.224-1.243-2.585-2.762-3.536-4.143-2.857-3.866-5.374-8.146-7.618-12.565-1.088-2.14-2.04-4.487-2.924-6.627-.409-.83-.409-2.072-1.089-2.485-1.02 1.518-2.516 2.83-3.264 4.694-1.292 2.968-1.428 6.627-1.904 10.424-.273.07-.137 0-.273.14-2.176-.554-2.924-2.832-3.74-4.765-2.041-4.901-2.381-12.772-.613-18.433.477-1.45 2.517-6.006 1.701-7.387-.408-1.312-1.769-2.071-2.517-3.107-.884-1.312-1.836-2.968-2.448-4.418-1.633-3.866-2.449-8.147-4.217-12.013-.816-1.795-2.244-3.659-3.4-5.316-1.293-1.864-2.721-3.176-3.741-5.385-.34-.759-.817-2.002-.272-2.83.136-.553.407-.76.952-.898.884-.76 3.4.207 4.284.621 2.517 1.035 4.625 2.003 6.734 3.452.952.69 1.972 2.003 3.196 2.348h1.429c2.176.483 4.624.138 6.665.759 3.605 1.173 6.87 2.9 9.794 4.764 8.91 5.73 16.255 13.876 21.22 23.61.816 1.588 1.156 3.039 1.904 4.695 1.429 3.383 3.197 6.835 4.625 10.149 1.428 3.244 2.788 6.559 4.829 9.251 1.02 1.45 5.1 2.21 6.937 2.969 1.36.62 3.47 1.174 4.693 1.933 2.312 1.449 4.625 3.107 6.801 4.694 1.089.829 4.489 2.555 4.693 3.935" /><path fill="#00546B" d="M22.737 17.072c-1.156 0-1.972.139-2.788.345v.138h.136c.544 1.105 1.496 1.865 2.176 2.831.544 1.104 1.02 2.21 1.565 3.314.067-.07.135-.138.135-.138.953-.69 1.429-1.795 1.429-3.452-.409-.483-.477-.966-.817-1.45-.407-.69-1.292-1.035-1.836-1.588" /></svg>        </svg>            </span>
+                    </div>
+
+                    <span className="text-lg font-medium text-gray-700 whitespace-nowrap">MySQL</span>
+                </div>
+                <div className="h-[100px] w-[100px] p-6 flex flex-col items-center justify-center bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300">
+
+                    <div className="mb-2">
+                        <span className="w-10 h-10">
+                            {/* Eenvoudige JavaScript SVG logo-stijl */}
+                            <svg width="40" height="40" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 100 100"><path fill="#F7DF1E" d="M100 0H0v100h100z" /><path fill="#000" d="M67.175 78.125c2.014 3.29 4.634 5.707 9.27 5.707 3.893 0 6.38-1.946 6.38-4.635 0-3.222-2.555-4.364-6.84-6.238l-2.35-1.008c-6.781-2.89-11.286-6.508-11.286-14.159 0-7.047 5.37-12.413 13.762-12.413 5.975 0 10.27 2.08 13.365 7.524l-7.317 4.699c-1.612-2.89-3.35-4.027-6.048-4.027-2.752 0-4.497 1.746-4.497 4.027 0 2.819 1.746 3.96 5.778 5.706l2.35 1.006c7.983 3.424 12.491 6.915 12.491 14.762 0 8.46-6.646 13.096-15.571 13.096-8.727 0-14.365-4.16-17.124-9.61zm-33.196.815c1.477 2.619 2.82 4.833 6.048 4.833 3.087 0 5.035-1.208 5.035-5.905V45.916h9.397v32.08c0 9.73-5.705 14.158-14.032 14.158-7.524 0-11.881-3.894-14.097-8.583z" /></svg>
+                            </svg>
+                        </span>
+                    </div>
+
+                    <span className="text-lg font-medium text-gray-700 whitespace-nowrap">JavaScript</span>
                 </div>
                 <div className="h-[100px] w-[100px] p-6 flex flex-col items-center justify-center bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300">
 
@@ -121,23 +146,12 @@ function TechStack() {
                     <div className="mb-2">
                         <span className="w-10 h-10">
                             {/* Eenvoudige JavaScript SVG logo-stijl */}
-                            <img src="img/linux-svgrepo-com.svg" alt="" />
+                            <img src={`${import.meta.env.BASE_URL}img/linux-svgrepo-com.svg`} alt="" />
                             
                         </span>
                     </div>
 
                     <span className="text-lg font-medium text-gray-700 whitespace-nowrap">Linux</span>
-                </div>
-                <div className="h-[100px] w-[100px] p-6 flex flex-col items-center justify-center bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300">
-
-                    <div className="mb-2">
-                        <span className="w-10 h-10">
-                            {/* Eenvoudige JavaScript SVG logo-stijl */}
-                            <svg width="40" height="40" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 100 100"><path fill="#00546B" d="M92.11 77.066c-5.44-.137-9.657.415-13.194 1.934-1.02.413-2.653.414-2.789 1.726.544.552.612 1.45 1.089 2.209.817 1.38 2.244 3.245 3.536 4.212 1.428 1.104 2.857 2.208 4.353 3.175 2.652 1.657 5.645 2.623 8.23 4.28 1.497.966 2.992 2.21 4.488 3.245.749.552 1.224 1.45 2.177 1.795v-.207c-.477-.622-.613-1.519-1.088-2.21-.68-.69-1.36-1.311-2.04-2.002-1.973-2.692-4.421-5.04-7.074-6.972-2.176-1.52-6.938-3.59-7.821-6.145 0 0-.069-.068-.136-.137 1.496-.138 3.264-.69 4.693-1.105 2.312-.622 4.42-.484 6.8-1.105 1.089-.276 2.177-.621 3.265-.967v-.62c-1.224-1.243-2.108-2.9-3.4-4.074-3.469-3.038-7.278-6.007-11.222-8.492-2.11-1.38-4.83-2.278-7.074-3.452-.816-.414-2.176-.621-2.652-1.312-1.225-1.518-1.905-3.52-2.789-5.315-1.972-3.798-3.877-8.009-5.577-12.013-1.224-2.692-1.972-5.385-3.469-7.87-7.005-11.737-14.622-18.848-26.32-25.82-2.517-1.45-5.51-2.072-8.706-2.83-1.7-.07-3.4-.208-5.1-.278-1.09-.483-2.178-1.794-3.13-2.416C13.284 1.815 3.286-3.57.43 3.541c-1.837 4.487 2.72 8.906 4.284 11.184 1.157 1.588 2.652 3.383 3.469 5.178.476 1.173.611 2.417 1.088 3.66 1.088 3.036 2.108 6.42 3.537 9.25.748 1.45 1.564 2.969 2.516 4.28.544.76 1.496 1.105 1.7 2.348-.951 1.38-1.02 3.452-1.564 5.178-2.449 7.801-1.496 17.466 1.972 23.196 1.088 1.726 3.673 5.524 7.142 4.074 3.06-1.243 2.38-5.178 3.264-8.63.205-.83.069-1.38.476-1.933v.138c.953 1.933 1.904 3.797 2.789 5.73 2.108 3.383 5.78 6.904 8.841 9.252 1.633 1.242 2.925 3.382 4.966 4.142v-.208h-.137c-.408-.621-1.02-.897-1.564-1.38-1.224-1.243-2.585-2.762-3.536-4.143-2.857-3.866-5.374-8.146-7.618-12.565-1.088-2.14-2.04-4.487-2.924-6.627-.409-.83-.409-2.072-1.089-2.485-1.02 1.518-2.516 2.83-3.264 4.694-1.292 2.968-1.428 6.627-1.904 10.424-.273.07-.137 0-.273.14-2.176-.554-2.924-2.832-3.74-4.765-2.041-4.901-2.381-12.772-.613-18.433.477-1.45 2.517-6.006 1.701-7.387-.408-1.312-1.769-2.071-2.517-3.107-.884-1.312-1.836-2.968-2.448-4.418-1.633-3.866-2.449-8.147-4.217-12.013-.816-1.795-2.244-3.659-3.4-5.316-1.293-1.864-2.721-3.176-3.741-5.385-.34-.759-.817-2.002-.272-2.83.136-.553.407-.76.952-.898.884-.76 3.4.207 4.284.621 2.517 1.035 4.625 2.003 6.734 3.452.952.69 1.972 2.003 3.196 2.348h1.429c2.176.483 4.624.138 6.665.759 3.605 1.173 6.87 2.9 9.794 4.764 8.91 5.73 16.255 13.876 21.22 23.61.816 1.588 1.156 3.039 1.904 4.695 1.429 3.383 3.197 6.835 4.625 10.149 1.428 3.244 2.788 6.559 4.829 9.251 1.02 1.45 5.1 2.21 6.937 2.969 1.36.62 3.47 1.174 4.693 1.933 2.312 1.449 4.625 3.107 6.801 4.694 1.089.829 4.489 2.555 4.693 3.935" /><path fill="#00546B" d="M22.737 17.072c-1.156 0-1.972.139-2.788.345v.138h.136c.544 1.105 1.496 1.865 2.176 2.831.544 1.104 1.02 2.21 1.565 3.314.067-.07.135-.138.135-.138.953-.69 1.429-1.795 1.429-3.452-.409-.483-.477-.966-.817-1.45-.407-.69-1.292-1.035-1.836-1.588" /></svg>        </svg>            </span>
-                    </div>
-
-                    <span className="text-lg font-medium text-gray-700 whitespace-nowrap">MySQL</span>
                 </div>
                 <div className="h-[100px] w-[100px] p-6 flex flex-col items-center justify-center bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300">
 
@@ -161,7 +175,7 @@ function TechStack() {
                         </span>
                     </div>
 
-                    <span className="text-lg font-medium text-gray-700 whitespace-nowrap">Powershell</span>
+                    <span className="text-lg font-medium text-gray-700 whitespace-nowrap">PowerShell</span>
                 </div>
                 <div className="h-[100px] w-[100px] p-6 flex flex-col items-center justify-center bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300">
 
@@ -185,7 +199,7 @@ function TechStack() {
                         </span>
                     </div>
 
-                    <span className="text-lg font-medium text-gray-700 whitespace-nowrap">Wordpress</span>
+                    <span className="text-lg font-medium text-gray-700 whitespace-nowrap">WordPress</span>
                 </div>
                 <div className="h-[100px] w-[100px] p-6 flex flex-col items-center justify-center bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300">
 
@@ -199,6 +213,22 @@ function TechStack() {
 
                     <span className="text-lg font-medium text-gray-700 whitespace-nowrap">Bootstrap</span>
                 </div>
+                {['Machine learning', 'Computer vision'].map(skill => (
+                    <div key={skill} className="min-h-[100px] min-w-[100px] px-4 flex flex-col items-center justify-center bg-white rounded-lg shadow-md">
+                        {skill === 'MediaPipe' || skill === 'C#' ? (
+                        <img
+                            className="w-10 h-10 mb-2"
+                            src={`${import.meta.env.BASE_URL}img/${skill === 'C#' ? 'csharp' : 'mediapipe'}.svg`}
+                            alt=""
+                        />
+                        ) : (
+                        <span className="text-blue-600 font-bold text-2xl mb-2" aria-hidden="true">
+                            {skill === 'WPF' ? 'WPF' : '</>'}
+                        </span>
+                        )}
+                        <span className="text-sm font-medium text-gray-700">{skill}</span>
+                    </div>
+                ))}
             </motion.div>
         </>
     );
